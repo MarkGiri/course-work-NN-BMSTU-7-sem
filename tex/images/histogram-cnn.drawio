@@ -1,47 +1,65 @@
 <mxfile host="app.diagrams.net">
-  <diagram id="histogram-cnn" name="Страница 1">
-    <mxGraphModel dx="850" dy="550" grid="1" gridSize="10" page="0" adaptiveColors="auto">
+  <diagram id="park-architecture" name="Сеть Пака">
+    <mxGraphModel grid="1" page="0" adaptiveColors="auto">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="h" parent="1" value="Девять гистограмм&lt;br&gt;9 × 123" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;rounded=1;arcSize=18;fillColor=#eaf1f4;">
-          <mxGeometry as="geometry" x="10" y="10" width="228" height="58" />
+        <mxCell id="h" parent="1" value="Гистограммы ДКП&lt;br&gt;1 × 120 × 64" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=18;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#eaf1f4;rounded=1;arcSize=15;">
+          <mxGeometry x="10" y="10" width="218" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="s" parent="1" value="Свёртка и ReLU&lt;br&gt;Усреднение → 16 × 61" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
-          <mxGeometry as="geometry" x="276" y="10" width="228" height="58" />
+        <mxCell id="ab" parent="1" value="Две свёртки, максимум&lt;br&gt;64 × 60 × 32" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=18;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
+          <mxGeometry x="256" y="10" width="218" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="s2" parent="1" value="Свёртка и ReLU&lt;br&gt;Усреднение → 32 × 30" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
-          <mxGeometry as="geometry" x="542" y="10" width="228" height="58" />
+        <mxCell id="c" parent="1" value="Свёртка, максимум&lt;br&gt;128 × 30 × 16" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=18;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
+          <mxGeometry x="502" y="10" width="218" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="vec" parent="1" value="Развёртка в вектор&lt;br&gt;960 значений" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
-          <mxGeometry as="geometry" x="542" y="100" width="228" height="58" />
+        <mxCell id="d" parent="1" value="Свёртка, максимум&lt;br&gt;256 × 15 × 8" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=18;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
+          <mxGeometry x="748" y="10" width="218" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="q" parent="1" value="Таблица квантования&lt;br&gt;64 значения" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;rounded=1;arcSize=18;fillColor=#eaf1f4;">
-          <mxGeometry as="geometry" x="10" y="100" width="228" height="58" />
+        <mxCell id="vec" parent="1" value="Развёртка&lt;br&gt;30 720 значений" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=18;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
+          <mxGeometry x="748" y="114" width="218" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="merge" parent="1" value="Объединение векторов&lt;br&gt;960 + 64 = 1 024" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
-          <mxGeometry as="geometry" x="276" y="100" width="228" height="58" />
+        <mxCell id="f1" parent="1" value="Полносвязный слой&lt;br&gt;500 нейронов" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=18;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
+          <mxGeometry x="502" y="114" width="218" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="out" parent="1" value="Полносвязные слои&lt;br&gt;1 024 → 32 → 2" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
-          <mxGeometry as="geometry" x="276" y="190" width="228" height="58" />
+        <mxCell id="f2" parent="1" value="Полносвязный слой&lt;br&gt;500 нейронов" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=18;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
+          <mxGeometry x="256" y="114" width="218" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="h-s" source="h" target="s" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="out" parent="1" value="Выходной слой&lt;br&gt;2 оценки классов" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=18;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
+          <mxGeometry x="10" y="114" width="218" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="s-s2" source="s" target="s2" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="q" parent="1" value="На вход каждого полносвязного слоя подают 64 шага квантования" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=18;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#eaf1f4;rounded=1;arcSize=15;">
+          <mxGeometry x="10" y="222" width="710" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="s2-vec" source="s2" target="vec" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="h-ab" source="h" target="ab" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="vec-merge" source="vec" target="merge" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="ab-c" source="ab" target="c" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="q-merge" source="q" target="merge" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="c-d" source="c" target="d" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="merge-out" source="merge" target="out" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="d-vec" source="d" target="vec" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vec-f1" source="vec" target="f1" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1-f2" source="f1" target="f2" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2-out" source="f2" target="out" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.5;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q-out" source="q" target="out" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.5;exitX=0.15352;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q-f2" source="q" target="f2" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.5;exitX=0.50000;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q-f1" source="q" target="f1" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.5;exitX=0.84648;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

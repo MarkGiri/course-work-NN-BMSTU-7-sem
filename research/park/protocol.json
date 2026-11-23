@@ -1,0 +1,26 @@
+{
+  "seeds": [
+    17,
+    29
+  ],
+  "batch": 32,
+  "lr": 0.0003,
+  "max_epochs": 60,
+  "patience": 5,
+  "features": "DJPEG-torch float32",
+  "variants": [
+    "base",
+    "leaky",
+    "kernel3",
+    "half"
+  ],
+  "device": "Apple M4 Pro",
+  "torch": "2.15.0",
+  "macos": "26.5",
+  "sample_sha256": "f451c211bdb3f2358c31b230ce1ee0dde48516d80ece39a0a459d2f9da1ee272",
+  "split_sizes": {
+    "train": 8000,
+    "val": 2000,
+    "test": 5000
+  }
+}

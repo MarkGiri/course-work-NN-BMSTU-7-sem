@@ -11,19 +11,19 @@ from PIL import Image
 folder = Path(__file__).resolve().parent
 data = folder.parents[1] / "data"
 rows = pd.read_csv(data / "ucid.csv")
-features = np.load(data / "ucid-features.npy", mmap_mode="r")
+features = np.load(data / "park-ucid.npy", mmap_mode="r")
 settings = (rows.sampling == 2) & (rows.offset == 0) & (rows.q2 == 95)
-centers = np.arange(-30, 31)
+centers = np.arange(-29.5, 30, 1)
 
 fig, ax = plt.subplots(figsize=(6.3, 2.7), layout="constrained")
 for q1, label, color, line in [(0, "Одно сжатие, Q = 95", "#263b45", "--"),
                                (55, "Два сжатия, 55 → 95", "#a34426", "-")]:
-    values = features[settings & (rows.q1 == q1), :123]
-    assert values.shape == (300, 123)
-    ax.plot(centers, 100 * values.mean(axis=0)[61 + centers],
+    values = features[settings & (rows.q1 == q1), :7680].reshape(-1, 120, 64)[:, :, 1]
+    assert values.shape == (300, 120)
+    ax.plot(centers, 100 * values.mean(axis=0)[30:90],
             color=color, linestyle=line, linewidth=1.6, label=label)
-ax.set(xlabel="Округлённый коэффициент ДКП (0, 1)", ylabel="Доля блоков, %", xlim=(-30, 30), ylim=(0, 20))
-ax.set_yticks([0, 5, 10, 15, 20])
+ax.set(xlabel="Коэффициент ДКП (0, 1)", ylabel="Доля блоков, %", xlim=(-30, 30), ylim=(0, 14))
+ax.set_yticks([0, 2, 4, 6, 8, 10, 12, 14])
 ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="y", alpha=.25)
 ax.legend(frameon=False, fontsize=9)

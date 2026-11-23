@@ -12,7 +12,9 @@ import numpy as np
 from PIL import Image
 from scipy.io import loadmat
 
-from detector import features
+import torch
+
+from park import features, N_HIST
 
 DATA = Path("data")
 PARK_BYTES = 26180076217
@@ -90,12 +92,24 @@ def write_manifest(archive):
     print(f"DJPEG: {len(rows)} файлов", flush=True)
 
 
+def checked_features(row):
+    content = Path(row["path"]).read_bytes()
+    if hashlib.sha256(content).hexdigest() != row["sha256"]:
+        raise ValueError(f"Контрольная сумма JPEG не совпала: {row['path']}")
+    return features(io.BytesIO(content))
+
+
 def cache_park():
     with (DATA / "manifest.csv").open() as stream:
         rows = list(csv.DictReader(stream))
     with ThreadPoolExecutor(max_workers=6) as workers:
-        matrix = np.stack(list(workers.map(features, [r["path"] for r in rows])))
-    np.save(DATA / "djpeg-features.npy", matrix)
+        path = DATA / "park-djpeg.tmp.npy"
+        matrix = np.lib.format.open_memmap(path, mode="w+", dtype=np.float32, shape=(len(rows), N_HIST+64))
+        for start in range(0,len(rows),512):
+            batch = rows[start:start+512]
+            matrix[start:start+len(batch)] = list(workers.map(checked_features, batch))
+        matrix.flush()
+    path.replace(DATA / "park-djpeg.npy")
     print("Признаки DJPEG:", matrix.shape, flush=True)
 
 
@@ -141,25 +155,33 @@ def cache_ucid(archive):
                 if number in chosen:
                     sources[number] = tar.extractfile(member).read()
     assert set(sources) == chosen
-    rows, matrix = [], []
-    with ThreadPoolExecutor(max_workers=6) as workers:
+    rows = []
+    per_photo = 2 * len(QUALITY) * (1 + 2 * len(QUALITY))
+    path = DATA / "park-ucid.tmp.npy"
+    matrix = np.lib.format.open_memmap(path, mode="w+", dtype=np.float32, shape=(len(sources)*per_photo, N_HIST+64))
+    with ThreadPoolExecutor(max_workers=4) as workers:
         for labels, vectors in workers.map(ucid_photo, sorted(sources.items())):
+            start = len(rows)
+            matrix[start:start+len(labels)] = vectors
             rows.extend(labels)
-            matrix.extend(vectors)
+    matrix.flush()
+    path.replace(DATA / "park-ucid.npy")
     with (DATA / "ucid.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(("photo", "sampling", "offset", "label", "q1", "q2"))
         writer.writerows(rows)
-    np.save(DATA / "ucid-features.npy", np.stack(matrix))
     print("UCID:", len(chosen), "фотографий,", len(rows), "JPEG", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", choices=("djpeg", "ucid"))
+    parser.add_argument("--use-manifest", action="store_true", help="читать уже извлечённые JPEG из data/manifest.csv")
     args = parser.parse_args()
+    torch.set_num_threads(1)
     if args.dataset == "djpeg":
-        write_manifest(DATA / "jpeg_data.tar.gz")
+        if not args.use_manifest:
+            write_manifest(DATA / "jpeg_data.tar.gz")
         cache_park()
     else:
         cache_ucid(DATA / "ucid-source.tar.gz")

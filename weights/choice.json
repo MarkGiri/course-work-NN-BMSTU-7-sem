@@ -1,5 +1,8 @@
 {
-  "file": "60-epochs/CNN-43.pt",
-  "criterion": "minimum validation cross-entropy",
-  "manifest_sha256": "54699e6c9a82400fae925708cda2d735d7b23650a31fd3947b07b65687d1cd45"
+  "file": "park/base-29.pt",
+  "variant": "base",
+  "seed": 29,
+  "epoch": 12,
+  "criterion": "mean minimum validation cross-entropy",
+  "sha256": "d2430f6a975a9ff6e883687b049e675d07ab376b1af14e33c37756e02edd6ed0"
 }

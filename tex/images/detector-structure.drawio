@@ -19,13 +19,13 @@
         <mxCell id="label-prep" source="label" target="prep" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="fit" parent="1" value="Обучение MLP и CNN,&lt;br&gt;выбор весов по валидации" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
+        <mxCell id="fit" parent="1" value="Обучение вариантов CNN&lt;br&gt;и выбор по валидации" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="20" y="195" width="260" height="53" />
         </mxCell>
         <mxCell id="prep-fit" source="prep" target="fit" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="weights" parent="1" value="Веса сети и параметры&lt;br&gt;стандартизации" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;rounded=1;arcSize=18;fillColor=#eaf1f4;">
+        <mxCell id="weights" parent="1" value="Конфигурация и веса&lt;br&gt;выбранной сети" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;rounded=1;arcSize=18;fillColor=#eaf1f4;">
           <mxGeometry as="geometry" x="20" y="270" width="260" height="53" />
         </mxCell>
         <mxCell id="fit-weights" source="fit" target="weights" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
@@ -40,13 +40,13 @@
         <mxCell id="jpeg-patch" source="jpeg" target="patch" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="feat" parent="1" value="Вычисление&lt;br&gt;1 171 признака" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
+        <mxCell id="feat" parent="1" value="64 гистограммы ДКП&lt;br&gt;и 64 шага квантования" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="360" y="195" width="260" height="53" />
         </mxCell>
         <mxCell id="patch-feat" source="patch" target="feat" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="predict" parent="1" value="Стандартизация и&lt;br&gt;применение сети" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
+        <mxCell id="predict" parent="1" value="Прямой проход CNN&lt;br&gt;и порог 0,5" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
           <mxGeometry as="geometry" x="360" y="270" width="260" height="53" />
         </mxCell>
         <mxCell id="feat-predict" source="feat" target="predict" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
