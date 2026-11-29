@@ -1,65 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net">
-  <diagram id="detector-structure" name="Страница 1">
-    <mxGraphModel dx="850" dy="550" grid="1" gridSize="10" page="0" adaptiveColors="auto">
+  <diagram id="djpeg-experiment" name="Схема эксперимента">
+    <mxGraphModel grid="1" page="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="lh" parent="1" value="Обучение" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;strokeColor=none;fillColor=none;fontStyle=1;fontSize=20;">
-          <mxGeometry as="geometry" x="20" y="0" width="260" height="30" />
+        <mxCell id="pair" parent="1" vertex="1" value="Подготовка пар&lt;br&gt;JPEG из DJPEG" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontFamily=Arial;fontSize=17;spacing=2;strokeWidth=1.4;fontColor=#172d39;fillColor=#edf3f5;strokeColor=#537282;">
+          <mxGeometry x="8" y="10" width="173" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="rh" parent="1" value="Классификация" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;strokeColor=none;fillColor=none;fontStyle=1;fontSize=20;">
-          <mxGeometry as="geometry" x="360" y="0" width="260" height="30" />
+        <mxCell id="split" parent="1" vertex="1" value="Разбиение&lt;br&gt;по группам" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontFamily=Arial;fontSize=17;spacing=2;strokeWidth=1.4;fontColor=#172d39;fillColor=#ffffff;strokeColor=#537282;">
+          <mxGeometry x="205" y="10" width="173" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="label" parent="1" value="Размеченные пары DJPEG" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;rounded=1;arcSize=18;fillColor=#eaf1f4;">
-          <mxGeometry as="geometry" x="20" y="45" width="260" height="53" />
+        <mxCell id="fit" parent="1" vertex="1" value="Обучение сетей&lt;br&gt;4 варианта × 2" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontFamily=Arial;fontSize=17;spacing=2;strokeWidth=1.4;fontColor=#172d39;fillColor=#ffffff;strokeColor=#537282;">
+          <mxGeometry x="402" y="10" width="173" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="prep" parent="1" value="Разбиение по парам&lt;br&gt;и извлечение признаков" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
-          <mxGeometry as="geometry" x="20" y="120" width="260" height="53" />
+        <mxCell id="val" parent="1" vertex="1" value="Выбор весов&lt;br&gt;по валидации" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontFamily=Arial;fontSize=17;spacing=2;strokeWidth=1.4;fontColor=#172d39;fillColor=#dcebf0;strokeColor=#34596b;">
+          <mxGeometry x="599" y="10" width="173" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="label-prep" source="label" target="prep" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="pair-split" parent="1" edge="1" source="pair" target="split" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#3c5e70;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="fit" parent="1" value="Обучение вариантов CNN&lt;br&gt;и выбор по валидации" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
-          <mxGeometry as="geometry" x="20" y="195" width="260" height="53" />
+        <mxCell id="split-fit" parent="1" edge="1" source="split" target="fit" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#3c5e70;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="prep-fit" source="prep" target="fit" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="fit-val" parent="1" edge="1" source="fit" target="val" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#3c5e70;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="weights" parent="1" value="Конфигурация и веса&lt;br&gt;выбранной сети" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;rounded=1;arcSize=18;fillColor=#eaf1f4;">
-          <mxGeometry as="geometry" x="20" y="270" width="260" height="53" />
+        <mxCell id="b1" parent="1" vertex="1" value="" style="shape=ellipse;strokeColor=none;fillColor=#3c5e70;">
+          <mxGeometry x="121.5" y="104.5" width="3" height="3" as="geometry" />
         </mxCell>
-        <mxCell id="fit-weights" source="fit" target="weights" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="b2" parent="1" vertex="1" value="" style="shape=ellipse;strokeColor=none;fillColor=#3c5e70;">
+          <mxGeometry x="401.5" y="104.5" width="3" height="3" as="geometry" />
         </mxCell>
-        <mxCell id="jpeg" parent="1" value="Проверяемый JPEG" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;rounded=1;arcSize=18;fillColor=#eaf1f4;">
-          <mxGeometry as="geometry" x="360" y="45" width="260" height="53" />
+        <mxCell id="b3" parent="1" vertex="1" value="" style="shape=ellipse;strokeColor=none;fillColor=#3c5e70;">
+          <mxGeometry x="684.0" y="104.5" width="3" height="3" as="geometry" />
         </mxCell>
-        <mxCell id="patch" parent="1" value="Выделение центрального&lt;br&gt;фрагмента и таблицы" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
-          <mxGeometry as="geometry" x="360" y="120" width="260" height="53" />
+        <mxCell id="val-b3" parent="1" edge="1" source="val" target="b3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=1;strokeWidth=1.5;strokeColor=#3c5e70;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="jpeg-patch" source="jpeg" target="patch" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="b3-b2" parent="1" edge="1" source="b3" target="b2" style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=1;strokeWidth=1.5;strokeColor=#3c5e70;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="feat" parent="1" value="64 гистограммы ДКП&lt;br&gt;и 64 шага квантования" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
-          <mxGeometry as="geometry" x="360" y="195" width="260" height="53" />
+        <mxCell id="b2-b1" parent="1" edge="1" source="b2" target="b1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=1;strokeWidth=1.5;strokeColor=#3c5e70;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="patch-feat" source="patch" target="feat" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="test" parent="1" vertex="1" value="DJPEG · 5 000 файлов&lt;br&gt;Ошибки классификации" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontFamily=Arial;fontSize=17;spacing=2;strokeWidth=1.4;fontColor=#172d39;fillColor=#edf3f5;strokeColor=#537282;">
+          <mxGeometry x="8" y="141" width="230" height="65" as="geometry" />
         </mxCell>
-        <mxCell id="predict" parent="1" value="Прямой проход CNN&lt;br&gt;и порог 0,5" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;">
-          <mxGeometry as="geometry" x="360" y="270" width="260" height="53" />
+        <mxCell id="b1-test" parent="1" edge="1" source="b1" target="test" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#3c5e70;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="feat-predict" source="feat" target="predict" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="ucid" parent="1" vertex="1" value="UCID · 300 фотографий&lt;br&gt;Качество и сдвиг сетки" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontFamily=Arial;fontSize=17;spacing=2;strokeWidth=1.4;fontColor=#172d39;fillColor=#edf3f5;strokeColor=#537282;">
+          <mxGeometry x="288" y="141" width="230" height="65" as="geometry" />
         </mxCell>
-        <mxCell id="output" parent="1" value="Класс и оценка&lt;br&gt;двукратного сжатия" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=3;fontFamily=Arial;fontSize=19;fontColor=#152633;strokeColor=#44545e;strokeWidth=1.5;fillColor=#ffffff;rounded=1;arcSize=18;fillColor=#eaf1f4;">
-          <mxGeometry as="geometry" x="360" y="345" width="260" height="53" />
+        <mxCell id="b2-ucid" parent="1" edge="1" source="b2" target="ucid" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#3c5e70;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="predict-output" source="predict" target="output" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="time" parent="1" vertex="1" value="CPU · 128 файлов DJPEG&lt;br&gt;Время до оценки класса" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontFamily=Arial;fontSize=17;spacing=2;strokeWidth=1.4;fontColor=#172d39;fillColor=#edf3f5;strokeColor=#537282;">
+          <mxGeometry x="570.5" y="141" width="230" height="65" as="geometry" />
         </mxCell>
-        <mxCell id="weights-predict" source="weights" target="predict" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#394954;strokeWidth=1.6;">
-          <mxGeometry as="geometry" relative="1" />
+        <mxCell id="b3-time" parent="1" edge="1" source="b3" target="time" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#3c5e70;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
