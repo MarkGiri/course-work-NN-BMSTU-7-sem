@@ -1,0 +1,17 @@
+{
+  "n_valid": 24,
+  "n_errors": 2,
+  "max_abs_score_difference": 3.58677597067647e-07,
+  "classes_match": true,
+  "gray_512x384_class": 1,
+  "gray_512x384_score": 0.5983925461769104,
+  "example_scores": [
+    0.3262796103954315,
+    0.999961256980896
+  ],
+  "example_classes": [
+    0,
+    1
+  ],
+  "weights_sha256": "d2430f6a975a9ff6e883687b049e675d07ab376b1af14e33c37756e02edd6ed0"
+}

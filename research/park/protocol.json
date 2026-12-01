@@ -17,10 +17,11 @@
   "device": "Apple M4 Pro",
   "torch": "2.15.0",
   "macos": "26.5",
-  "sample_sha256": "f451c211bdb3f2358c31b230ce1ee0dde48516d80ece39a0a459d2f9da1ee272",
+  "test_sha256": "bee1c293348781cbe35a780d09584df1a77777681de8df2f2f0e7d87d40a58e0",
+  "sample_sha256": "da6a2de65f3bcea89764867ce625c8e645b9e191a054c0447bc4dbec16218db8",
   "split_sizes": {
-    "train": 8000,
-    "val": 2000,
+    "train": 30000,
+    "val": 5000,
     "test": 5000
   }
 }

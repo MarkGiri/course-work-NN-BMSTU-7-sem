@@ -1,0 +1,7 @@
+{
+  "test_pairs": 2500,
+  "same_bytes": 3,
+  "same_pixels": 83,
+  "same_input": 3,
+  "table_only_accuracy": 0.4982
+}

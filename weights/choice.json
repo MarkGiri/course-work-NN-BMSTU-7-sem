@@ -1,8 +1,8 @@
 {
-  "file": "park/base-29.pt",
-  "variant": "base",
-  "seed": 29,
-  "epoch": 12,
+  "file": "park/half-17.pt",
+  "variant": "half",
+  "seed": 17,
+  "epoch": 11,
   "criterion": "mean minimum validation cross-entropy",
-  "sha256": "d2430f6a975a9ff6e883687b049e675d07ab376b1af14e33c37756e02edd6ed0"
+  "sha256": "1dab7869a56f2546c1dd64d440195e0a075b1134226281d69fb78bbe452b8e29"
 }

@@ -1,0 +1,17 @@
+dataset,variant,seed,selected,roc_auc
+DJPEG,base,17,False,0.91151088
+DJPEG,base,29,True,0.93565288
+"UCID (0, 0)",base,29,True,0.7652887333333334
+"UCID (4, 4)",base,29,True,0.5292033444444444
+DJPEG,half,17,False,0.91084664
+DJPEG,half,29,True,0.93409384
+"UCID (0, 0)",half,29,True,0.7736674444444445
+"UCID (4, 4)",half,29,True,0.5237517222222222
+DJPEG,kernel3,17,False,0.89300648
+DJPEG,kernel3,29,True,0.9341732
+"UCID (0, 0)",kernel3,29,True,0.7593737444444445
+"UCID (4, 4)",kernel3,29,True,0.5188172222222223
+DJPEG,leaky,17,False,0.90316584
+DJPEG,leaky,29,True,0.93300624
+"UCID (0, 0)",leaky,29,True,0.7770525
+"UCID (4, 4)",leaky,29,True,0.5289425
